@@ -2,6 +2,34 @@
 
 Can a researcher change protocols without changing the meaning of a spatial query? This teaching package combines Hong Kong catalogue discovery with two vector retrieval paths. Read [the API audit](API_Audit.md) for observed results and limitations.
 
+## Project Resources
+
+- [GitHub Repository](https://github.com/jj3564-jjy/hkcsdi-study)
+- [TestPyPI Package](https://test.pypi.org/project/hkcsdi-study/)
+- [Online Documentation](https://hkcsdi-study.readthedocs.io/en/latest/)
+
+## Installation
+
+HKCSDI requires Python 3.10 or higher and pandas 2.0 or higher.
+
+Install pandas from PyPI, then install HKCSDI from TestPyPI.
+
+```bash
+pip install "pandas>=2"
+pip install --index-url https://test.pypi.org/simple/ --no-deps hkcsdi-study==0.1.0
+```
+
+The package can then be imported using:
+
+```python
+from hkcsdi import Client
+
+client = Client()
+```
+
+No API key is required to access the public CSDI services
+demonstrated in this project.
+
 ## Run from this folder
 
     uv sync
@@ -41,7 +69,3 @@ The executed notebook compared REST, WFS and direct OWSLib requests for the same
 ## Data attribution
 
 The MIT license covers original code. The two features in tests/places.json are an excerpt from Lands Department, Hong Kong SAR Government, Place Name via CSDI. Source data retain their own terms.
-
-## Distribution
-
-[Version 0.1.0 on TestPyPI](https://test.pypi.org/project/hkcsdi-study/0.1.0/)

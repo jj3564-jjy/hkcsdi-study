@@ -28,6 +28,13 @@ def download(url, params):
 
 
 def xml(raw):
+    """Parse an XML response and return its root element.
+
+    :param raw: XML response content as bytes or a string.
+    :return: The root element of the XML document.
+    :raises ServiceError: If the XML is invalid or contains
+        a service exception at the root.
+    """
     try:
         root = ET.fromstring(raw)
     except ET.ParseError as exc:
@@ -38,6 +45,13 @@ def xml(raw):
 
 
 def data(raw):
+    """Parse a JSON or GeoJSON response into a dictionary.
+
+    :param raw: JSON response content as bytes or a string.
+    :return: A dictionary containing the decoded response.
+    :raises ServiceError: If the response is invalid JSON,
+        is not a dictionary, or contains an error field.
+    """
     try:
         obj = json.loads(raw)
     except ValueError as exc:
@@ -48,6 +62,14 @@ def data(raw):
 
 
 def bounds(box, protocol):
+    """Convert geographic bounds into protocol-specific parameters.
+
+    :param box: WGS84 coordinates in west, south, east, north
+        order, or None for an unrestricted spatial query.
+    :param protocol: The requested protocol, 'rest' or 'wfs'.
+    :return: A dictionary of spatial query parameters.
+    :raises ValueError: If the bounding box is invalid.
+    """
     if box is None:
         return {}
     w, s, e, n = box

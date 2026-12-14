@@ -74,3 +74,16 @@ API reference
    :inherited-members:
 
 .. autoexception:: hkcsdi.ServiceError
+
+Utility functions
+-----------------
+
+.. autofunction:: hkcsdi.download
+
+.. autofunction:: hkcsdi.records
+
+.. autofunction:: hkcsdi.xml
+
+.. autofunction:: hkcsdi.data
+
+.. autofunction:: hkcsdi.bounds
