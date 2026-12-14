@@ -1,0 +1,6 @@
+include API_Audit.md
+include tests/places.json
+include tests/test_*.py
+include examples/check_live.py
+include examples/vignette.ipynb
+include docs/conf.py docs/index.rst

@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hkcsdi-study"
+version = "0.1.0"
+description = "A teaching client for Hong Kong catalogue and vector services"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["pandas>=2"]
+license = "MIT"
+
+[dependency-groups]
+dev = ["pytest>=8", "sphinx>=7", "jupyterlab", "owslib>=0.31"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
